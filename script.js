@@ -99,7 +99,8 @@ function renderTodos() {
         list.appendChild(card);
     });
 
-    document.querySelector('.header__count').textContent = `全${todos.length}件`;
+    const remaining = todos.filter(todo => !todo.completed).length;
+    document.querySelector('.header__count').textContent = `全${todos.length}件（未完了${remaining}件）`;
 }
 
 // 「追加」ボタン
